@@ -1,0 +1,73 @@
+{
+  "gates": [
+    {
+      "name": "lint",
+      "command": "pnpm lint",
+      "covers": "Biome and the text, link, DRY, sleep, shortcut and text-width checks"
+    },
+    {
+      "name": "unit",
+      "command": "pnpm test:unit",
+      "covers": "the unit tests, offline (local fixtures since #36 and #38)"
+    },
+    {
+      "name": "browser",
+      "command": "pnpm test:browser",
+      "covers": "the Playwright browser suite; needs the pinned Chromium, which a cloud session cannot download, so a cloud lane stops here and hands off, and the Mac leaves it to .github/workflows/browser.yml"
+    }
+  ],
+  "rules": [
+    {
+      "path": "site/",
+      "gates": ["lint", "unit", "browser"]
+    },
+    {
+      "path": "tests/browser/",
+      "gates": ["lint", "browser"]
+    },
+    {
+      "path": "tests/support/",
+      "gates": ["lint", "browser"]
+    },
+    {
+      "path": "playwright.config.js",
+      "gates": ["lint", "browser"]
+    },
+    {
+      "path": "tests/unit/",
+      "gates": ["lint", "unit"]
+    },
+    {
+      "path": "tests/fixtures/",
+      "gates": ["lint", "unit", "browser"]
+    },
+    {
+      "path": "*.md",
+      "gates": ["lint"]
+    },
+    {
+      "path": "scripts/",
+      "gates": ["lint", "unit"]
+    },
+    {
+      "path": ".github/",
+      "gates": ["lint"]
+    },
+    {
+      "path": "design/",
+      "gates": ["lint"]
+    },
+    {
+      "path": "gates.json",
+      "gates": ["lint", "unit", "browser"]
+    },
+    {
+      "path": "package.json",
+      "gates": ["lint", "unit", "browser"]
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gates": ["lint", "unit", "browser"]
+    }
+  ]
+}
