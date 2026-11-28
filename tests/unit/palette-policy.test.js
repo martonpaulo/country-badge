@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { colorDistance } from "../../site/js/color.js";
 import {
   normalizeSourceColors,
   selectPalette,
@@ -130,4 +131,27 @@ test("source colors are normalized to shares of the flag", () => {
 
   assert.deepEqual(normalizeSourceColors([]), []);
   assert.deepEqual(normalizeSourceColors("nope"), []);
+});
+
+test("a white stripe between red and blue still gives three distinct options (#39)", () => {
+  // The Netherlands and France from FlagCDN: two light tints came out 0.023
+  // apart, which reads as two options.
+  const hexes = hexesOf([
+    source({ r: 174, g: 28, b: 40 }),
+    source(WHITE),
+    source({ r: 33, g: 70, b: 139 }),
+  ]);
+  const palette = selectPalette([
+    source({ r: 174, g: 28, b: 40 }),
+    source(WHITE),
+    source({ r: 33, g: 70, b: 139 }),
+  ]);
+
+  assert.equal(new Set(hexes).size, 3);
+
+  for (const [index, first] of palette.entries()) {
+    for (const second of palette.slice(index + 1)) {
+      assert.ok(colorDistance(first.rgb, second.rgb) > 0.07);
+    }
+  }
 });

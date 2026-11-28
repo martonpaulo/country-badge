@@ -1438,7 +1438,9 @@ const SAMPLED_FLAG_FIXTURES = {
   },
   twoBlueYellow: {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg>`,
-    hexes: ["#FACC15", "#E0F2FE", "#FEFCE8"],
+    // The third option was #FEFCE8, 0.059 from the second: it read as a
+    // duplicate, so the policy now picks the deep gold (#39).
+    hexes: ["#FACC15", "#E0F2FE", "#D97706"],
   },
   fourColors: {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 2"><rect width="1" height="2" fill="#7C3AED"/><rect x="1" width="1" height="2" fill="#0D9488"/><rect x="2" width="1" height="2" fill="#F97316"/><rect x="3" width="1" height="2" fill="#DB2777"/></svg>`,

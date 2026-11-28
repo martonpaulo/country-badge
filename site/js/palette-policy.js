@@ -12,6 +12,13 @@ import {
 
 const PALETTE_SIZE = 3;
 
+// Two options closer than this read as one (#39): a white stripe next to a
+// blue one yielded two near-identical light tints. The browser suite asks for
+// more than 0.07 between options; this keeps a small margin above it, and stays
+// under the 0.0797 of the sampled single-green flag, whose pinned palette it
+// must not change.
+const MIN_OPTION_DISTANCE = 0.075;
+
 const OPTION_NAMES = ["Option 1", "Option 2", "Option 3"];
 
 const OUTPUT_COLORS = [
@@ -432,6 +439,20 @@ function pickCandidate({ target, sourceColors, familyWeights, selected }) {
       allowedFamilies.includes(candidate.family) &&
       !selected.some((option) => option.hex === candidate.hex),
   );
+
+  // A candidate that reads as an option already chosen is dropped while a
+  // distinct one remains, before the tone is forced, so a forced tint that
+  // every tint of the family crowds gives way to the family's next tone.
+  const distinct = candidates.filter((candidate) =>
+    selected.every(
+      (option) =>
+        colorDistance(option.rgb, candidate.rgb) >= MIN_OPTION_DISTANCE,
+    ),
+  );
+
+  if (distinct.length > 0) {
+    candidates = distinct;
+  }
 
   if (forcedTone) {
     const toneMatches = candidates.filter(
