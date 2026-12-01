@@ -1762,3 +1762,20 @@ test("the interface stays legible under a dark colour-scheme preference", async 
     await context.close();
   }
 });
+
+test("the footer's Report a bug link carries the browser and system", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const link = page.getByRole("link", { name: "Report a bug" });
+  await expect(link).toBeVisible();
+
+  const href = new URL(await link.getAttribute("href"));
+  const userAgent = await page.evaluate(() => navigator.userAgent);
+
+  expect(href.pathname).toBe("/martonpaulo/country-badge/issues/new");
+  expect(href.searchParams.get("template")).toBe("bug_report.yml");
+  expect(href.searchParams.get("title")).toBe("Country Badge: ");
+  expect(href.searchParams.get("system")).toBe(userAgent);
+});

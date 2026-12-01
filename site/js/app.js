@@ -9,6 +9,8 @@ import { fetchFlagSvg } from "./flag-service.js";
 
 import { createDeterministicPalette } from "./palette.js";
 
+import { withSystem } from "./report-link.js";
+
 import {
   copyText,
   createBadgeSvg,
@@ -61,6 +63,7 @@ const elements = {
   preview: document.querySelector("#preview-canvas"),
   previewEmpty: document.querySelector("#preview-empty"),
   loadingState: document.querySelector("#loading-state"),
+  reportBugLink: document.querySelector("#report-bug-link"),
 };
 
 const state = {
@@ -1111,7 +1114,15 @@ async function loadCountryCatalog({ isRetry = false } = {}) {
   }
 }
 
+function prefillReportLink() {
+  elements.reportBugLink.href = withSystem(
+    elements.reportBugLink.href,
+    navigator.userAgent,
+  );
+}
+
 async function initialize() {
+  prefillReportLink();
   bindEvents();
   clearGeneratedOutput();
   setGenerationState("idle");

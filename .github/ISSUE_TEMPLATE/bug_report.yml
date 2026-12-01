@@ -45,12 +45,19 @@ body:
       required: true
 
   - type: input
-    id: browser
+    id: system
     attributes:
-      label: Browser and version
+      label: Browser and system
+      description: The browser and operating system, with their versions. The Report a bug link fills it in.
       placeholder: Firefox 141 on macOS 26
     validations:
       required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Leave empty; the site has no version. The shared form keeps this field so every repository's link fills the same ids.
 
   - type: dropdown
     id: private-window
