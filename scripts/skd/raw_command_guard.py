@@ -21,8 +21,9 @@ that folder's common directory must be this checkout's. In Python code that star
 string literal that is or begins with `gh` is judged with the literals after it. A `gh api` write to an issue or its
 comments (a method other than GET, or a field) is refused with the script that owns the step. On a match it writes the
 owning script and its usage line to stderr and exits 2, the status Claude Code documents as a
-block. Anything else passes, an unreadable payload or another tool
-included: the guard keeps agents on the scripts, it is not a security boundary.
+block. An unreadable map, GitHub tool list or payload also exits 2 with one stderr line (#2325), so a
+broken guard never passes silently. Anything else passes, another tool included: the guard keeps
+agents on the scripts, it is not a security boundary.
 
 A `gh` help request (`-h` or `--help` before any `--`, and not the value of the option before it)
 only prints help, so it passes.
@@ -70,7 +71,7 @@ text and a here-document with a quoted delimiter are data and pass; an unquoted 
 body expands, so it is read. The refusal names the plain form: a pipe to `xargs`, one `x=$(cmd)`
 on its own, a file the Write tool wrote, a literal path.
 
-A command prefixed with `SKD_ALLOW_RAW="<reason>"` passes after the owner approved it; the guard
+A command prefixed with `BENCH_ALLOW_RAW="<reason>"` passes after the owner approved it; the guard
 appends the time, directory, reason and command to `.scratch/raw-command-bypass.log` in the
 Skill Deck checkout this script belongs to, never under `HOME` (#704), which `bench doctor` reports
 until each entry becomes an issue that extends the script. A bypass of a rule no script will ever
@@ -102,6 +103,11 @@ LIB = HERE.parent if HERE.name == "hooks" else HERE
 sys.path[:0] = [str(HERE), str(LIB)]  # hooks/ first: LIB holds the forwarders of its modules
 sys.dont_write_bytecode = True  # a hook leaves no __pycache__ in the tree it runs from
 from hook_output import error as hook_error, refuse, unreadable  # one form for every hook (#1679)
+try:  # the bypass's old spelling still counts (#705); a copy without the table takes the new one alone
+    from legacy_env import spellings
+except ImportError:
+    def spellings(name: str) -> tuple[str, ...]:
+        return (name,)
 try:  # a hook never fails on its state folder: a copy of this script alone keeps its own (#1214)
     from state_home import scratch
 except ImportError:
@@ -113,7 +119,8 @@ GITHUB_TOOLS = LIB / "github-write-tools.tsv"
 # `mcp__<server>__<tool>`: a tool name holds no `__`, so the server is everything before the last one.
 MCP_TOOL = re.compile(r"mcp__(?P<server>.+)__(?P<tool>[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*)")
 SKILLS = LIB.parents[1] / "skills"
-BYPASS = "SKD_ALLOW_RAW"
+BYPASS = "BENCH_ALLOW_RAW"
+BYPASSES = spellings(BYPASS)  # the name, then its old spelling (#705)
 # Skill Deck's own state, so it lives in this checkout's scratch folder (#704).
 LOG = scratch(SKILLS.parent) / "raw-command-bypass.log"
 SEPARATORS = set(";&|()\n")
@@ -235,7 +242,7 @@ ZSH_FLAG = set("(=~^")
 # `$=x`, `$~x`, `$^x`: the same split or flag on a bare name.
 ZSH_SPLIT = re.compile(r"\$[=~^][A-Za-z_][A-Za-z0-9_]*")
 SLEEP_FLOOR = 60  # seconds a lone background `sleep` may last (#1344)
-# Shell words before a command that set a variable, as `SKD_ALLOW_RAW="..." sleep 600`.
+# Shell words before a command that set a variable, as `BENCH_ALLOW_RAW="..." sleep 600`.
 ASSIGNMENT = re.compile(r"""([A-Za-z_][A-Za-z0-9_]*)=("[^"]*"|'[^']*'|\S*)\s+""")
 WAITERS = SKILLS / "bench-backlog" / "scripts"
 # pgrep and pkill short options whose value is the rest of the word or the next word (BSD and procps).
@@ -995,7 +1002,7 @@ def background_waiter(command: str) -> tuple[str, str] | None:
         found = ASSIGNMENT.match(body)
         if not found:
             break
-        if found[1] == BYPASS:
+        if found[1] in BYPASSES:
             reason = found[2].strip("\"'").strip()
         body = body[found.end():].lstrip()
     if not waiters.is_waiter(body):
@@ -1149,7 +1156,7 @@ def expansion_forms(text: str, body: bool = False) -> list[tuple[str, str]]:
     return found
 
 
-LEADING_BYPASS = re.compile(r"""\s*(?:[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s+)*?%s=("[^"]*"|'[^']*'|\S*)""" % BYPASS)
+LEADING_BYPASS = re.compile(r"""\s*(?:[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s+)*?(?:%s)=("[^"]*"|'[^']*'|\S*)""" % "|".join(BYPASSES))
 
 
 def segments(text: str) -> list[str]:
@@ -1178,8 +1185,13 @@ def segments(text: str) -> list[str]:
     return [part for part in found + [text[start:]] if part.strip()]
 
 
+def bypass_reason(assignments: dict[str, str]) -> str:
+    """The bypass reason among a command's leading assignments, under either spelling (#705), else ""."""
+    return next((assignments[name].strip() for name in BYPASSES if assignments.get(name, "").strip()), "")
+
+
 def segment_bypass(segment: str) -> str:
-    """The `SKD_ALLOW_RAW` reason among the segment's own leading assignments, else ""."""
+    """The `BENCH_ALLOW_RAW` reason among the segment's own leading assignments, else ""."""
     found = LEADING_BYPASS.match(segment)
     return found.group(1).strip("\"'").strip() if found else ""
 
@@ -1207,7 +1219,7 @@ def prompt_forms(command: str, typed: list[list[str]]) -> list[tuple[str, str, s
     found += [(form, shown, everywhere) for form, shown in expansion_forms("\n".join(bodies), body=True)]
     for words in typed:
         assignments, rest = strip_prefix(words)
-        reason = assignments.get(BYPASS, "").strip()
+        reason = bypass_reason(assignments)
         if rest and rest[0] == "eval":
             found.append(("eval", " ".join(rest), reason))
         elif rest and Path(rest[0]).name == "rm" and any("$" in word or GLOB.search(word) for word in rest[1:]):
@@ -1254,7 +1266,7 @@ def verdict(command: str, rows: list[dict], cwd: str | None = None,
         if row is None:
             continue
         shown = " ".join(shlex.quote(word) for word in rest)
-        reason = assignments.get(BYPASS, "").strip()
+        reason = bypass_reason(assignments)
         if reason:
             bypassed.append((shown, reason, OWNER_RULES.get(id(row), "")))
         else:
@@ -1361,24 +1373,26 @@ def main(argv: list[str]) -> int:
         rows = load_map()
     except (OSError, ValueError) as error:
         unreadable(__file__, MAP, error)
-        return 0 if action == "check" else 1
+        return 2 if action == "check" else 1  # a guard that cannot judge blocks, never passes (#2325)
     background = False
     if action == "scan" and len(argv) == 3:
         command, cwd = argv[2], os.getcwd()
     elif action == "check" and len(argv) == 2:
         try:
             payload = json.loads(sys.stdin.read() or "{}")
-        except ValueError:
-            return 0
+        except ValueError as error:
+            unreadable(__file__, "the hook payload", error)
+            return 2
         if not isinstance(payload, dict):
-            return 0
+            unreadable(__file__, "the hook payload", "not a JSON object")
+            return 2
         tool_name = payload.get("tool_name", "Bash")
         if isinstance(tool_name, str) and tool_name.startswith("mcp__"):
             try:
                 row = github_write(tool_name, load_github_tools())
             except (OSError, ValueError) as error:
                 unreadable(__file__, GITHUB_TOOLS, error)
-                return 0
+                return 2
             if row is None:
                 return 0
             return refuse(mcp_refusal(tool_name, row))

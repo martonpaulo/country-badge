@@ -461,6 +461,15 @@ NOT_A_BLOCK = re.compile(
     r"(async\s+)?def test\w*\(|(it|test|describe)\s*\(|func Test\w*\(|@Test\b|(@\w+\s+)*func test\w*\(|test_\w+\s*\(\)\s*\{|"
     r"(export\s+)?(const|let|var|readonly|declare\s+-\w+)?\s*[A-Z_][A-Z0-9_]*\s*=|case\b|default:)"
 )
+# A named value of any case: one name bound to one literal, bare or through one call such as
+# `String(localized: "Next Page")` or `t("next")`, so a table of localized words is no block (#2431).
+# A method on a value (`text.split("\n")`) is logic, so the call is one plain name. Shell is left
+# out: its `name="$value"` lines are steps of a script, not a word table.
+NAMED_VALUE = re.compile(
+    r"^((export|public|private|internal|fileprivate|static|readonly)\s+)*(const|let|var)?\s*[A-Za-z_]\w*"
+    r"(\s*:\s*[\w.?]+)?\s*:?=\s*(?P<call>\w+\(\s*(\w+:\s*)?)?"
+    r"(\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|-?\d+(?:\.\d+)?)(?(call)\s*\))\s*[,;]?$"
+)
 KEYWORDS = frozenset(
     "and as assert async await break case catch class const continue def default defer del do done elif "
     "else enum esac export extends false fi finally for from func function go if import in is lambda let local "
@@ -473,7 +482,7 @@ def normalise(line: str, lang: str) -> str:
     """The line's shape: no comment, literals blanked, names as `v`, called names and members kept.
     Empty when it names nothing a copy could share."""
     text = line.strip()
-    if not text or NOT_A_BLOCK.match(text):
+    if not text or NOT_A_BLOCK.match(text) or (lang != "shell" and NAMED_VALUE.match(text)):
         return ""
     text = STRING_ANY.sub('""', text)
     marker = COMMENT[lang]
