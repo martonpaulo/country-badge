@@ -6,3 +6,7 @@ artifacts/
 .scratch/
 .DS_Store
 *.log
+lan/
+cloud/
+.cache/
+/notes
