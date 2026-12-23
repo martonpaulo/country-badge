@@ -2,7 +2,7 @@
   "id": "countrybadge",
   "model": "browser",
   "colors": {
-    "action": {"fill": "#1f6feb", "text": "#ffffff"},
+    "action": { "fill": "#1f6feb", "text": "#ffffff" },
     "brand": "#1f6feb"
   },
   "sentence": "Create square country badges with three deterministic, flag-inspired background colors and download each one as SVG, PNG, or JPG.",
@@ -11,10 +11,15 @@
     "alt": "Country Badge: square country badges with flag-inspired backgrounds, downloadable as SVG, PNG, or JPG",
     "offer": "Free in your browser"
   },
-  "ways": [{"words": "Open in your Browser", "url": "https://countrybadge.martonpaulo.com/"}],
+  "ways": [
+    {
+      "words": "Open in your Browser",
+      "url": "https://countrybadge.martonpaulo.com/"
+    }
+  ],
   "states": [
-    {"label": "validate"},
-    {"label": "browser suite", "workflow": "browser.yml"},
-    {"label": "deploy"}
+    { "label": "validate" },
+    { "label": "browser suite", "workflow": "browser.yml" },
+    { "label": "deploy" }
   ]
 }
