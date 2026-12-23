@@ -7,7 +7,7 @@
 - Slug: `country-badge`
 - Identifier name: `countrybadge`
 - Icon: `site/favicon.svg`
-- Benefit-first description: Create downloadable SVG, PNG, and JPG country badges with three deterministic, flag-inspired backgrounds.
+- Benefit-first description: Create square country badges with three deterministic, flag-inspired background colors and download each one as SVG, PNG, or JPG.
 - Repository: `martonpaulo/country-badge` (public)
 - Public identifiers: repository slug `country-badge`; the private npm package name is development metadata, not a published package.
 - Landing page: `https://countrybadge.martonpaulo.com/`, published from `site/` on `main` by `.github/workflows/deploy.yml` to GitHub Pages in this repository (custom domain in `site/CNAME`). The canonical, `og:`/`twitter:`, sitemap and robots references all use that origin.
