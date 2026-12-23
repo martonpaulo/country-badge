@@ -1,3 +1,5 @@
+<!-- header:start: written by readme_header.py from product.json; never edit by hand -->
+
 <div align="center">
 
 <img src="site/social-card.jpg" width="100%" alt="Country Badge: square country badges with flag-inspired backgrounds, downloadable as SVG, PNG, or JPG">
@@ -6,11 +8,15 @@
 
 Create square country badges with three deterministic, flag-inspired background colors and download each one as SVG, PNG, or JPG.
 
-[![Validate](https://github.com/martonpaulo/country-badge/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/country-badge/actions/workflows/validate.yml) [![Browser suite](https://github.com/martonpaulo/country-badge/actions/workflows/browser.yml/badge.svg)](https://github.com/martonpaulo/country-badge/actions/workflows/browser.yml)
+<a href="https://countrybadge.martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/open-in-your-browser-dark.svg"><img src="docs/readme/header/open-in-your-browser-light.svg" height="66" align="middle" alt="Open in your Browser"></picture></a>
 
-[![Node 24](https://img.shields.io/badge/Node-24-5fa04e)](https://nodejs.org/) [![Playwright 1.61](https://img.shields.io/badge/Playwright-1.61-2ead33)](https://playwright.dev/)
+<a href="https://github.com/martonpaulo/country-badge/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/country-badge/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
+<a href="https://github.com/martonpaulo/country-badge/actions/workflows/browser.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/country-badge/browser.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=browser%20suite" height="20" alt="browser suite"></a>
+<a href="https://github.com/martonpaulo/country-badge/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/country-badge/deploy.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
 
 </div>
+
+<!-- header:end -->
 
 Country Badge is a **fully static GitHub Pages app**: search a country, select it from the
 accessible combobox, compare the three flag-inspired background colors it offers, and download the
