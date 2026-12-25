@@ -1,15 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Page not found · Country Badge</title>
-<meta http-equiv="refresh" content="0; url=/">
-<script>location.replace("/");</script>
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Page not found | Country Badge</title>
+  <meta name="description" content="Check the address, or start from the home page.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3f5f8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:site_name" content="Country Badge">
+  <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
+       this ran, and a stored appearance choice applies without a flash (#420). -->
+  <script>(function () { document.documentElement.classList.add("js"); })();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/accent.css">
+  <script src="/scripts/main.js" defer></script>
 </head>
 <body>
-<p>That page does not exist. Taking you to <a href="/">the Country Badge generator</a>.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="Country Badge home">
+        <img src="/favicon.svg" width="36" height="36" alt="">
+        <span>Country Badge</span>
+      </a>
+      <nav aria-label="Site pages">
+        <a href="/">Make a badge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="result-title">
+      <p class="eyebrow">404</p>
+      <h1 id="result-title">Page not found</h1>
+      <p class="hero-summary">Check the address, or start from the home page.</p>
+      <div class="actions">
+        <a class="button primary" href="/">Go to the home page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a> · MIT licensed · © <span data-site-year>2026</span> Country Badge contributors.</p>
+      <nav aria-label="Site links">
+        <a href="/privacy/">Privacy</a>
+        <a target="_blank" href="https://github.com/martonpaulo/country-badge" rel="noopener">Source<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a target="_blank" href="https://github.com/martonpaulo/country-badge/issues/new?template=bug_report.yml&amp;title=Country%20Badge%3A%20" rel="noopener">Report a bug<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

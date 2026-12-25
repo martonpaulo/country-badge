@@ -9,7 +9,8 @@
       "scripts/sleep_guard.py",
       "scripts/text_check.py",
       "scripts/croqui_check.py",
-      "scripts/skd/**"
+      "scripts/skd/**",
+      "site/scripts/**"
     ],
     "counts": {
       "playwright.config.js": {

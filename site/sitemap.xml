@@ -4,4 +4,8 @@
     <loc>https://countrybadge.martonpaulo.com/</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://countrybadge.martonpaulo.com/privacy/</loc>
+    <changefreq>yearly</changefreq>
+  </url>
 </urlset>

@@ -14,6 +14,15 @@
       "!playwright-report",
       "!tmp-generated",
       "!**/favicon.svg",
+      // The template pages and their library files are copies of the Workbench kit's output
+      // (site.mjs build, url-standard.md section 8), kept byte for byte.
+      // shortcut: copied by hand, as the kit builds only a whole site-source site; regenerate them with
+      // the kit's own command once it can build template pages for a hand-made site (#46).
+      "!site/404.html",
+      "!site/410.html",
+      "!site/privacy",
+      "!site/styles",
+      "!site/scripts",
       "!docs/readme/header",
       "!**/.agentastic",
       "!**/.conductor"

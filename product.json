@@ -1,8 +1,33 @@
 {
   "id": "countrybadge",
+  "form": "public-site",
+  "paths": [
+    "/",
+    "/privacy/",
+    "/404.html",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/.well-known/security.txt",
+    "/build.txt"
+  ],
+  "privacy": {
+    "summary": "Country Badge runs in your browser. It has no account, no analytics and no server of its own.",
+    "collected": [],
+    "services": [
+      "jsDelivr serves the country list, and FlagCDN serves each flag image. Your browser asks them for these files, so they see your IP address, as any web server does."
+    ],
+    "kept": "The country list and the last countries you picked stay in your browser's session storage until you close the tab.",
+    "changed": "2026-12-25",
+    "contact": "info+countrybadge@martonpaulo.com",
+    "retention": "Session storage clears when you close the tab. Country Badge keeps nothing after that.",
+    "rights": "There is nothing to see, correct or delete, because Country Badge keeps no data about you. Clear your browser's site data to remove the recent countries at once."
+  },
   "model": "browser",
   "colors": {
-    "action": { "fill": "#1f6feb", "text": "#ffffff" },
+    "action": {
+      "fill": "#1f6feb",
+      "text": "#ffffff"
+    },
     "brand": "#1f6feb"
   },
   "sentence": "Create square country badges with three deterministic, flag-inspired background colors and download each one as SVG, PNG, or JPG.",
@@ -18,8 +43,16 @@
     }
   ],
   "states": [
-    { "label": "validate" },
-    { "label": "browser suite", "workflow": "browser.yml" },
-    { "label": "deploy" }
-  ]
+    {
+      "label": "validate"
+    },
+    {
+      "label": "browser suite",
+      "workflow": "browser.yml"
+    },
+    {
+      "label": "deploy"
+    }
+  ],
+  "report_bug": "https://github.com/martonpaulo/country-badge/issues/new?template=bug_report.yml&title=Country%20Badge%3A%20"
 }
