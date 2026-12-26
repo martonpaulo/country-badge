@@ -22,7 +22,7 @@ const robots = await readFile(
 const CANONICAL = "https://countrybadge.martonpaulo.com/";
 
 // Home page title: the product name first, then what it does.
-const TITLE = "Country Badge · Flag badges as SVG, PNG or JPG";
+const TITLE = "Country Badge | Flag badges as SVG, PNG or JPG";
 
 function metaContent(attribute, name) {
   const match = page.match(
@@ -107,7 +107,7 @@ test("the sitemap lists the canonical URL and nothing outside it", () => {
     (match) => match[1],
   );
 
-  assert.deepEqual(locations, [CANONICAL]);
+  assert.deepEqual(locations, [CANONICAL, `${CANONICAL}privacy/`]);
 });
 
 test("robots.txt allows crawling and points at the sitemap", () => {
