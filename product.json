@@ -54,5 +54,14 @@
       "label": "deploy"
     }
   ],
-  "report_bug": "https://github.com/martonpaulo/country-badge/issues/new?template=bug_report.yml&title=Country%20Badge%3A%20"
+  "report_bug": "https://github.com/martonpaulo/country-badge/issues/new?template=bug_report.yml&title=Country%20Badge%3A%20",
+  "frozen": [
+    {
+      "what": "public address",
+      "value": "countrybadge.martonpaulo.com",
+      "files": ["site/CNAME"],
+      "state": "kept",
+      "reason": "Links people shared and search results point to it"
+    }
+  ]
 }
