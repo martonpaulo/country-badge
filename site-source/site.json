@@ -1,0 +1,60 @@
+{
+  "product": {
+    "name": "Country Badge",
+    "host": "countrybadge.martonpaulo.com",
+    "icon": "/favicon.svg",
+    "author": {
+      "name": "Marton Paulo",
+      "url": "https://martonpaulo.com",
+      "id": "https://martonpaulo.com/#person"
+    },
+    "category": "DesignApplication",
+    "operatingSystem": "Any modern browser",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/martonpaulo/country-badge/blob/main/LICENSE"
+    }
+  },
+  "theme": {
+    "background": {
+      "light": "#f3f5f8"
+    },
+    "accent": {
+      "light": {
+        "accent": "#1f6feb",
+        "accent-hover": "#1456c8"
+      }
+    },
+    "mode": "light"
+  },
+  "icons": [
+    {
+      "rel": "icon",
+      "type": "image/svg+xml",
+      "href": "/favicon.svg"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Make a badge",
+      "href": "/"
+    }
+  ],
+  "footer": {
+    "html": "Developed by <a target=\"_blank\" href=\"https://martonpaulo.com\" rel=\"author noopener\">Marton Paulo<span class=\"visually-hidden\"> (opens in a new tab)</span></a> · MIT licensed · © <span data-site-year>2026</span> Country Badge contributors.",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/martonpaulo/country-badge"
+      },
+      {
+        "label": "Report a bug",
+        "href": "https://github.com/martonpaulo/country-badge/issues/new?template=bug_report.yml&title=Country%20Badge%3A%20"
+      }
+    ]
+  }
+}

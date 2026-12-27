@@ -66,3 +66,24 @@ test("withSystem leaves the link unchanged without a system", () => {
   assert.equal(withSystem(href, ""), new URL(href).href);
   assert.equal(withSystem(href, undefined), new URL(href).href);
 });
+
+// Every footer link that leaves the site opens a new tab and says so to a screen reader, as the
+// template pages do, and its arrow comes from the stylesheet, not from markup (#46).
+test("every footer link that leaves the site opens a new tab and says so", () => {
+  const footer = page.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/);
+  assert.ok(footer, "the page has the site footer");
+
+  const external = [
+    ...footer[1].matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>[\s\S]*?<\/a>/g),
+  ].map((m) => m[0]);
+  assert.equal(external.length, 3);
+
+  for (const link of external) {
+    assert.match(link, / target="_blank"/);
+    assert.match(
+      link,
+      /<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>$/,
+    );
+    assert.doesNotMatch(link, /<svg/);
+  }
+});

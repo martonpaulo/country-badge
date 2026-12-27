@@ -325,14 +325,36 @@
     color: var(--accent);
   }
 
-  /* One icon for every link that leaves the site. */
-  .external-icon {
+  /* Every link that leaves the site ends with the same small arrow, drawn here once and not in
+     the markup. The rule is the Workbench kit's, which site/styles/main.css carries for the
+     template pages (workbench#2939, #46): see that file for why it is an inline box with a
+     zero-width joiner. */
+  a[href^="http"]:not([data-site])::after {
+    content: "\200d";
     flex: none;
-    width: 0.7em;
-    height: 0.7em;
-    margin-left: 0.35em;
-    vertical-align: baseline;
+    padding-left: 1.15em; /* 0.3em gap + 0.85em symbol */
+    min-height: 1em;
+    background:
+      linear-gradient(currentColor, currentColor) right center / 0.85em 0.85em
+      no-repeat;
     opacity: 0.8;
+    -webkit-mask: var(--external-arrow) right center / 0.85em no-repeat;
+    mask: var(--external-arrow) right center / 0.85em no-repeat;
+    forced-color-adjust: preserve-parent-color;
+  }
+
+  :root {
+    --external-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9'/%3E%3C/svg%3E");
+  }
+
+  /* Text for a screen reader only, such as "(opens in a new tab)". */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .source-note,
