@@ -49,3 +49,6 @@ jobs:
 
       - name: Run unit tests
         run: pnpm test:unit
+
+      - name: Check the README header
+        run: python3 scripts/header_check.py

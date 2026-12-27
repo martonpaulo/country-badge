@@ -1,14 +1,11 @@
 {
- "start": "<!-- header:start: written by readme_header.py from product.json; never edit by hand -->",
- "end": "<!-- header:end -->",
- "product": "124b31c6b04400b36fbde9c2bc4891696705266a9445b6d4a229159704904c39",
- "block": "1afd3e15716380bce97bb0a305d795c4b41826831aad1cbff1443ee4040ca737",
- "pictures": {
-  "open-in-your-browser-dark.svg": "b0f527b9b9d4ae64630c5b98e839d2191201be93de928f82d5d7952fd5f94b1f",
-  "open-in-your-browser-light.svg": "b0f527b9b9d4ae64630c5b98e839d2191201be93de928f82d5d7952fd5f94b1f"
- },
- "kept": [
-  "card.json",
-  "sums.json"
- ]
+  "start": "<!-- header:start: written by readme_header.py from product.json; never edit by hand -->",
+  "end": "<!-- header:end -->",
+  "product": "506490d0133cbeecc7d82010807e0fe368578f448f8efa8c677725d5b58d3fff",
+  "block": "1afd3e15716380bce97bb0a305d795c4b41826831aad1cbff1443ee4040ca737",
+  "pictures": {
+    "open-in-your-browser-dark.svg": "b0f527b9b9d4ae64630c5b98e839d2191201be93de928f82d5d7952fd5f94b1f",
+    "open-in-your-browser-light.svg": "b0f527b9b9d4ae64630c5b98e839d2191201be93de928f82d5d7952fd5f94b1f"
+  },
+  "kept": ["card.json", "sums.json"]
 }
