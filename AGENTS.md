@@ -23,6 +23,7 @@
 - Gates: `scripts/gates.py` chooses `lint`, `unit` and `browser` from a change's paths (`gates.json`, [#40](https://github.com/martonpaulo/country-badge/issues/40)). `lint` and `unit` run offline anywhere; `browser` needs the pinned Chromium for Testing build, which a cloud session cannot download, so a cloud lane stops at `browser` and hands its branch off.
 - Gates on CI: `browser` by `.github/workflows/browser.yml` ([#40](https://github.com/martonpaulo/country-badge/issues/40)).
 - Product versioning: unversioned. `package.json` version `1.0.0` is non-public development metadata and changes only if an explicit release policy is introduced.
+- Rule questions: on
 - Merge policy: merge commit only, `gh pr merge <number> --merge --delete-branch`, so every branch commit reaches `main` ([martonpaulo/skill-deck#277](https://github.com/martonpaulo/skill-deck/issues/277)). The pull request title becomes the merge commit's subject, and the leading `Closes` block preserves the complete issue set.
 - Commit subject: a commit made for an issue ends with `(#<issue number>)`.
 - Delete branches after merge: enabled.
