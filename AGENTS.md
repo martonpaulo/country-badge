@@ -4,12 +4,12 @@
 
 - Display name: `Country Badge`
 - Code name: `CountryBadge`
-- Slug: `country-badge`
+- Slug: `countrybadge`
 - Identifier name: `countrybadge`
 - Icon: `site/favicon.svg`
 - Benefit-first description: Create square country badges with three deterministic, flag-inspired background colors and download each one as SVG, PNG, or JPG.
-- Repository: `martonpaulo/country-badge` (public)
-- Public identifiers: repository slug `country-badge`; the private npm package name is development metadata, not a published package.
+- Repository: `martonpaulo/countrybadge` (public)
+- Public identifiers: repository slug `countrybadge`; the private npm package name is development metadata, not a published package.
 - Landing page: `https://countrybadge.martonpaulo.com/`, published from `site/` on `main` by `.github/workflows/deploy.yml` to GitHub Pages in this repository (custom domain in `site/CNAME`). The canonical, `og:`/`twitter:`, sitemap and robots references all use that origin.
 - License: `MIT`
 - Copyright: 2026 Marton Paulo
@@ -20,8 +20,8 @@
 - Commit policy: commit authorized work automatically when its required validation passes. Use Conventional Commits and keep each commit to one concern.
 - Push policy: push explicitly authorized work automatically once its required validation passes. Never push unrelated work or an unvalidated commit. A cloud session pushes `main` too, only for a `runs: cloud` issue whose gates all ran there (owner, 2026-11-27). Cloud setup command: `bash scripts/cloud-setup.sh`.
 - Cloud hand-off: on (owner, 2026-11-28): a cloud session also delivers the `[cloud]` Tasks of a split issue, on `cloud/<issue>` when it cannot push `main`.
-- Gates: `scripts/gates.py` chooses `lint`, `unit` and `browser` from a change's paths (`gates.json`, [#40](https://github.com/martonpaulo/country-badge/issues/40)). `lint` and `unit` run offline anywhere; `browser` needs the pinned Chromium for Testing build, which a cloud session cannot download, so a cloud lane stops at `browser` and hands its branch off.
-- Gates on CI: `browser` by `.github/workflows/browser.yml` ([#40](https://github.com/martonpaulo/country-badge/issues/40)).
+- Gates: `scripts/gates.py` chooses `lint`, `unit` and `browser` from a change's paths (`gates.json`, [#40](https://github.com/martonpaulo/countrybadge/issues/40)). `lint` and `unit` run offline anywhere; `browser` needs the pinned Chromium for Testing build, which a cloud session cannot download, so a cloud lane stops at `browser` and hands its branch off.
+- Gates on CI: `browser` by `.github/workflows/browser.yml` ([#40](https://github.com/martonpaulo/countrybadge/issues/40)).
 - Product versioning: unversioned. `package.json` version `1.0.0` is non-public development metadata and changes only if an explicit release policy is introduced.
 - Rule questions: on
 - Merge policy: merge commit only, `gh pr merge <number> --merge --delete-branch`, so every branch commit reaches `main` ([martonpaulo/skill-deck#277](https://github.com/martonpaulo/skill-deck/issues/277)). The pull request title becomes the merge commit's subject, and the leading `Closes` block preserves the complete issue set.
@@ -107,7 +107,7 @@ When a change would break a recorded pattern or establish a new one, stop and as
 - Prefer native HTML controls and established platform behavior over custom semantics.
 - Cover idle, loading, content, empty, error, retry, disabled, cancellation, and success states where the flow can reach them.
 - Preserve keyboard navigation, focus, accessible names, live status, scalable text, contrast, touch behavior, reduced motion, and non-color cues.
-- Screen-reader passes are not run, and that is accepted debt: accessibility evidence is automated — native semantics, accessible names, live-region text and politeness, focus movement, Playwright accessibility assertions — and reports say it is weaker than a real pass. Do not add or block on a criterion that asks a person to hear a screen reader. Decided by the owner on 2026-09-13 ([martonpaulo/skill-deck#266](https://github.com/martonpaulo/skill-deck/issues/266)); the gap it closes out was [#20](https://github.com/martonpaulo/country-badge/issues/20), split from [#1](https://github.com/martonpaulo/country-badge/issues/1).
+- Screen-reader passes are not run, and that is accepted debt: accessibility evidence is automated — native semantics, accessible names, live-region text and politeness, focus movement, Playwright accessibility assertions — and reports say it is weaker than a real pass. Do not add or block on a criterion that asks a person to hear a screen reader. Decided by the owner on 2026-09-13 ([martonpaulo/skill-deck#266](https://github.com/martonpaulo/skill-deck/issues/266)); the gap it closes out was [#20](https://github.com/martonpaulo/countrybadge/issues/20), split from [#1](https://github.com/martonpaulo/countrybadge/issues/1).
 - Keep user-facing copy concise and consistent with the English-only strategy.
 - Keep expensive work out of input and render paths; measure before claiming or fixing a performance problem.
 

@@ -37,7 +37,7 @@ test("the Report a bug link opens this repository's bug form with the title pref
   const url = new URL(reportHref());
 
   assert.equal(url.origin, "https://github.com");
-  assert.equal(url.pathname, "/martonpaulo/country-badge/issues/new");
+  assert.equal(url.pathname, "/martonpaulo/countrybadge/issues/new");
   assert.equal(url.searchParams.get("template"), "bug_report.yml");
   assert.equal(url.searchParams.get("title"), "Country Badge: ");
 });

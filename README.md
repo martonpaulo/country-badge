@@ -10,9 +10,9 @@ Create square country badges with three deterministic, flag-inspired background 
 
 <a href="https://countrybadge.martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/open-in-your-browser-dark.svg"><img src="docs/readme/header/open-in-your-browser-light.svg" height="66" align="middle" alt="Open in your Browser"></picture></a>
 
-<a href="https://github.com/martonpaulo/country-badge/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/country-badge/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
-<a href="https://github.com/martonpaulo/country-badge/actions/workflows/browser.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/country-badge/browser.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=browser%20suite" height="20" alt="browser suite"></a>
-<a href="https://github.com/martonpaulo/country-badge/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/country-badge/deploy.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
+<a href="https://github.com/martonpaulo/countrybadge/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/countrybadge/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
+<a href="https://github.com/martonpaulo/countrybadge/actions/workflows/browser.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/countrybadge/browser.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=browser%20suite" height="20" alt="browser suite"></a>
+<a href="https://github.com/martonpaulo/countrybadge/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/countrybadge/deploy.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
 
 </div>
 
@@ -38,8 +38,8 @@ their own `sessionStorage`.
 Requires **Node.js 24** and pnpm, plus network access for the initial country catalog, uncached flags, and the first Playwright browser download.
 
 ```bash
-git clone https://github.com/martonpaulo/country-badge.git
-cd country-badge
+git clone https://github.com/martonpaulo/countrybadge.git
+cd countrybadge
 pnpm install --frozen-lockfile
 pnpm exec playwright install chromium
 pnpm start

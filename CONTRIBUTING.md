@@ -5,7 +5,7 @@ light.
 
 ## Report a bug
 
-Open an [issue](https://github.com/martonpaulo/country-badge/issues) and include what you did, what
+Open an [issue](https://github.com/martonpaulo/countrybadge/issues) and include what you did, what
 you expected, what happened, and the browser you used. The fastest thing you can give is the
 **country** and, for a palette complaint, the three colors you were offered.
 

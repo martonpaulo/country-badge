@@ -1774,7 +1774,7 @@ test("the footer's Report a bug link carries the browser and system", async ({
   const href = new URL(await link.getAttribute("href"));
   const userAgent = await page.evaluate(() => navigator.userAgent);
 
-  expect(href.pathname).toBe("/martonpaulo/country-badge/issues/new");
+  expect(href.pathname).toBe("/martonpaulo/countrybadge/issues/new");
   expect(href.searchParams.get("template")).toBe("bug_report.yml");
   expect(href.searchParams.get("title")).toBe("Country Badge: ");
   expect(href.searchParams.get("system")).toBe(userAgent);

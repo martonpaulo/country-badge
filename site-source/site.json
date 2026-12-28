@@ -12,7 +12,7 @@
     "operatingSystem": "Any modern browser",
     "license": {
       "name": "MIT",
-      "url": "https://github.com/martonpaulo/country-badge/blob/main/LICENSE"
+      "url": "https://github.com/martonpaulo/countrybadge/blob/main/LICENSE"
     }
   },
   "theme": {
@@ -49,11 +49,11 @@
       },
       {
         "label": "Source",
-        "href": "https://github.com/martonpaulo/country-badge"
+        "href": "https://github.com/martonpaulo/countrybadge"
       },
       {
         "label": "Report a bug",
-        "href": "https://github.com/martonpaulo/country-badge/issues/new?template=bug_report.yml&title=Country%20Badge%3A%20"
+        "href": "https://github.com/martonpaulo/countrybadge/issues/new?template=bug_report.yml&title=Country%20Badge%3A%20"
       }
     ]
   }
