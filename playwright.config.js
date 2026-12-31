@@ -1,6 +1,7 @@
-import { defineConfig, devices } from "@playwright/test";
+import { chromium, defineConfig, devices } from "@playwright/test";
 
 import { resolveServeTarget } from "./tests/support/static-server.js";
+import { testBrowser } from "./tests/support/test-browser.mjs";
 
 const { command, baseURL } = await resolveServeTarget();
 
@@ -21,6 +22,7 @@ export default defineConfig({
     baseURL,
     browserName: "chromium",
     channel: "chromium",
+    launchOptions: testBrowser(chromium.executablePath()),
     trace: "retain-on-failure",
   },
   projects: [
